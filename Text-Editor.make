@@ -44,10 +44,10 @@ ifeq ($(config),debug_x64)
 TARGETDIR = bin/Debug
 TARGET = $(TARGETDIR)/Text-Editor
 OBJDIR = obj/x64/Debug/Text-Editor
-DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -Wshadow -g -std=c17
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -Wshadow -g -std=c++20
-LIBS += bin/Debug/libraylib.a -lpthread -lm -ldl -lrt -lX11
+LIBS += bin/Debug/libraylib.a -lpthread -lm -ldl -lrt -lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon
 LDDEPS += bin/Debug/libraylib.a
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64
 
@@ -55,10 +55,10 @@ else ifeq ($(config),debug_x86)
 TARGETDIR = bin/Debug
 TARGET = $(TARGETDIR)/Text-Editor
 OBJDIR = obj/x86/Debug/Text-Editor
-DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m32 -Wshadow -g -std=c17
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m32 -Wshadow -g -std=c++20
-LIBS += bin/Debug/libraylib.a -lpthread -lm -ldl -lrt -lX11
+LIBS += bin/Debug/libraylib.a -lpthread -lm -ldl -lrt -lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon
 LDDEPS += bin/Debug/libraylib.a
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib32 -m32
 
@@ -66,10 +66,10 @@ else ifeq ($(config),debug_arm64)
 TARGETDIR = bin/Debug
 TARGET = $(TARGETDIR)/Text-Editor
 OBJDIR = obj/ARM64/Debug/Text-Editor
-DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -Wshadow -g -std=c17
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -Wshadow -g -std=c++20
-LIBS += bin/Debug/libraylib.a -lpthread -lm -ldl -lrt -lX11
+LIBS += bin/Debug/libraylib.a -lpthread -lm -ldl -lrt -lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon
 LDDEPS += bin/Debug/libraylib.a
 ALL_LDFLAGS += $(LDFLAGS)
 
@@ -77,10 +77,10 @@ else ifeq ($(config),release_x64)
 TARGETDIR = bin/Release
 TARGET = $(TARGETDIR)/Text-Editor
 OBJDIR = obj/x64/Release/Text-Editor
-DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -Wshadow -O2 -std=c17
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -Wshadow -O2 -std=c++20
-LIBS += bin/Release/libraylib.a -lpthread -lm -ldl -lrt -lX11
+LIBS += bin/Release/libraylib.a -lpthread -lm -ldl -lrt -lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon
 LDDEPS += bin/Release/libraylib.a
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
 
@@ -88,10 +88,10 @@ else ifeq ($(config),release_x86)
 TARGETDIR = bin/Release
 TARGET = $(TARGETDIR)/Text-Editor
 OBJDIR = obj/x86/Release/Text-Editor
-DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m32 -Wshadow -O2 -std=c17
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m32 -Wshadow -O2 -std=c++20
-LIBS += bin/Release/libraylib.a -lpthread -lm -ldl -lrt -lX11
+LIBS += bin/Release/libraylib.a -lpthread -lm -ldl -lrt -lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon
 LDDEPS += bin/Release/libraylib.a
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib32 -m32 -s
 
@@ -99,10 +99,10 @@ else ifeq ($(config),release_arm64)
 TARGETDIR = bin/Release
 TARGET = $(TARGETDIR)/Text-Editor
 OBJDIR = obj/ARM64/Release/Text-Editor
-DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -Wshadow -O2 -std=c17
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -Wshadow -O2 -std=c++20
-LIBS += bin/Release/libraylib.a -lpthread -lm -ldl -lrt -lX11
+LIBS += bin/Release/libraylib.a -lpthread -lm -ldl -lrt -lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon
 LDDEPS += bin/Release/libraylib.a
 ALL_LDFLAGS += $(LDFLAGS) -s
 

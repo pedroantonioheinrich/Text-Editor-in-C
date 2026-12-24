@@ -36,6 +36,26 @@ LIBS +=
 LDDEPS +=
 LINKCMD = $(AR) -rcs "$@" $(OBJECTS)
 define PREBUILDCMDS
+	@echo Running prebuild commands
+	@echo Generating Wayland protocols...
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/wayland.xml build/external/raylib-master/src/wayland-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/wayland.xml build/external/raylib-master/src/wayland-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/xdg-shell.xml build/external/raylib-master/src/xdg-shell-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/xdg-shell.xml build/external/raylib-master/src/xdg-shell-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/xdg-decoration-unstable-v1.xml build/external/raylib-master/src/xdg-decoration-unstable-v1-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/xdg-decoration-unstable-v1.xml build/external/raylib-master/src/xdg-decoration-unstable-v1-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/viewporter.xml build/external/raylib-master/src/viewporter-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/viewporter.xml build/external/raylib-master/src/viewporter-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/relative-pointer-unstable-v1.xml build/external/raylib-master/src/relative-pointer-unstable-v1-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/relative-pointer-unstable-v1.xml build/external/raylib-master/src/relative-pointer-unstable-v1-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/pointer-constraints-unstable-v1.xml build/external/raylib-master/src/pointer-constraints-unstable-v1-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/pointer-constraints-unstable-v1.xml build/external/raylib-master/src/pointer-constraints-unstable-v1-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/fractional-scale-v1.xml build/external/raylib-master/src/fractional-scale-v1-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/fractional-scale-v1.xml build/external/raylib-master/src/fractional-scale-v1-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/xdg-activation-v1.xml build/external/raylib-master/src/xdg-activation-v1-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/xdg-activation-v1.xml build/external/raylib-master/src/xdg-activation-v1-client-protocol-code.h
+	@wayland-scanner client-header build/external/raylib-master/src/external/glfw/deps/wayland/idle-inhibit-unstable-v1.xml build/external/raylib-master/src/idle-inhibit-unstable-v1-client-protocol.h
+	@wayland-scanner private-code build/external/raylib-master/src/external/glfw/deps/wayland/idle-inhibit-unstable-v1.xml build/external/raylib-master/src/idle-inhibit-unstable-v1-client-protocol-code.h
 endef
 define PRELINKCMDS
 endef
@@ -46,7 +66,7 @@ ifeq ($(config),debug_x64)
 TARGETDIR = bin/Debug
 TARGET = $(TARGETDIR)/libraylib.a
 OBJDIR = obj/x64/Debug/raylib
-DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND -DGLFW_LINUX_ENABLE_WAYLAND=TRUE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -g
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64
@@ -55,7 +75,7 @@ else ifeq ($(config),debug_x86)
 TARGETDIR = bin/Debug
 TARGET = $(TARGETDIR)/libraylib.a
 OBJDIR = obj/x86/Debug/raylib
-DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND -DGLFW_LINUX_ENABLE_WAYLAND=TRUE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m32 -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m32 -g
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib32 -m32
@@ -64,7 +84,7 @@ else ifeq ($(config),debug_arm64)
 TARGETDIR = bin/Debug
 TARGET = $(TARGETDIR)/libraylib.a
 OBJDIR = obj/ARM64/Debug/raylib
-DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND -DGLFW_LINUX_ENABLE_WAYLAND=TRUE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -g
 ALL_LDFLAGS += $(LDFLAGS)
@@ -73,7 +93,7 @@ else ifeq ($(config),release_x64)
 TARGETDIR = bin/Release
 TARGET = $(TARGETDIR)/libraylib.a
 OBJDIR = obj/x64/Release/raylib
-DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND -DGLFW_LINUX_ENABLE_WAYLAND=TRUE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -O2
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -s
@@ -82,7 +102,7 @@ else ifeq ($(config),release_x86)
 TARGETDIR = bin/Release
 TARGET = $(TARGETDIR)/libraylib.a
 OBJDIR = obj/x86/Release/raylib
-DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND -DGLFW_LINUX_ENABLE_WAYLAND=TRUE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m32 -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m32 -O2
 ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib32 -m32 -s
@@ -91,7 +111,7 @@ else ifeq ($(config),release_arm64)
 TARGETDIR = bin/Release
 TARGET = $(TARGETDIR)/libraylib.a
 OBJDIR = obj/ARM64/Release/raylib
-DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_X11
+DEFINES += -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -D_GLFW_WAYLAND -DGLFW_LINUX_ENABLE_WAYLAND=TRUE
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -O2
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -O2
 ALL_LDFLAGS += $(LDFLAGS) -s
